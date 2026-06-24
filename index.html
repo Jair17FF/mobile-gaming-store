@@ -4,18 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mobile Gaming Store</title>
-    <link rel="stylesheet" href="css/style.css"
-</head>
-    <body>
-        <h1>Mobile Gaming Store</h1>
-    </header>
     
-    <nav>
-        <a href="index.html">Inicio</a>
-        <a href="nosotros.html">Nosotros</a>
-        <a href="contacto.html">Contacto</a>
-    </nav>
-<main>
+    <!-- Fuente Gaming desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Íconos de Boxicons -->
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+</head>
+<body>
+
+    <header class="header-principal">
+        <div class="logo">
+            <h1>Mobile Gaming Store</h1>
+        </div>
+        
+        <nav class="menu-navegacion">
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </header>
+    <main>
+
+
     <section>
         <h2>Bienvenido a Mobile Gaming Store</h2>
         <p>Esta es una tienda especializada en dispositivos y accesorios para gaming móvil.
@@ -27,19 +44,45 @@
             <li>Smartphones gaming</li>
             <li>Tablets gaming</li>
             <li>Controles inalámbricos</li>
-            <il>Coolers para tablets y teléfonos</il>
-            <il>Audífonos de baja lantencia</il>
+            <li>Coolers para tablets y teléfonos</li>
+            <li>Audífonos de baja lantencia</li>
         </ul>
         
     </section>
+
+    <section class="catalogo-section">
+        <h2 class="titulo-seccion">Productos Destacados</h2>
+    
+        <div class="contenedor-cards">
+            <article class="card">
+                <i class='bx bx-game card-icono'></i>
+                <h3>Minecraft Premium</h3>
+                <p>Monedas, skins y pases de batalla listos para tu cuenta.</p>
+                <button class="btn-comprar">Ver Oferta</button>
+            </article>
+
+            <article class="card">
+                <i class='bx bx-ghost card-icono'></i>
+                <h3>Fortnite Packs</h3>
+                <p>Consigue Pavos y skins exclusivas al mejor precio del mercado.</p>
+                <button class="btn-comprar">Ver Oferta</button>
+            </article>
+
+            <article class="card">
+                <i class='bx bx-joystick card-icono'></i>
+                <h3>Controles Mobile</h3>
+                <p>Grip y gatillos optimizados para juego competitivo.</p>
+                <button class="btn-comprar">Ver Oferta</button>
+            </article>
+        </div>
+    </section>
+
+
 </main>
 <footer>
     <p>© 2026 Mobile Gaming Store. Todos los derechos reservados.</p>
     <p>Correo: contacto@mobilegamingstore.com</p>
 </footer>
-
-
-
 
 
 

@@ -1,31 +1,33 @@
-body {
-    font-family: Arial, sans-serif;
+:root {
+    --fondo-oscuro: #121214;
+    --fondo-tarjeta: #1a1a1e;
+    --texto-principal: #ffffff;
+    --texto-secundario: #a0a0a5;
+    --color-gamer: #00ff66; /* Verde neón gamer */
+    --fuente-titulos: 'Orbitron', sans-serif;
+    --fuente-texto: 'Roboto', sans-serif;
+}
+
+* {
     margin: 0;
-    background-color: #121212;
-    color: white;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-header {
-    background-color: #1f1f1f;
-    text-align: center;
-    padding: 20px;
+body {
+    background-color: var(--fondo-oscuro);
+    color: var(--texto-principal);
+    font-family: var(--fuente-texto);
 }
 
-nav {
-    background-color: #2d2d2d;
-    text-align: center;
-    padding: 15px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 15px;
-    font-weight: bold;
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
 }
 
 main {
     padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 img {
@@ -39,8 +41,142 @@ img {
 footer {
     background-color: #1f1f1f;
     text-align: center;
-    padding: 15px;
+    padding: 20px;
+    margin-top: 40px;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
 }
-nav a:hover {
-    color: #00ff99;
+
+footer p {
+    margin-bottom: 5px;
+}
+
+/* Para telefonos */
+.header-principal {
+    background-color: var(--fondo-tarjeta);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #2a2a30;
+}
+
+.logo h1 {
+    color: var(--texto-principal);
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.menu-navegacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-navegacion a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-family: var(--fuente-titulos);
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.menu-navegacion a:hover {
+    color: var(--color-gamer);
+}
+
+/* Tarjetas */
+.catalogo-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.titulo-seccion {
+    margin-bottom: 30px;
+    color: var(--color-gamer);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contenedor-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--fondo-tarjeta);
+    padding: 30px 20px;
+    border-radius: 12px;
+    border: 1px solid #2a2a30;
+    transition: transform 0.3s ease;
+}
+
+.card-icono {
+    font-size: 3.5rem;
+    color: var(--color-gamer);
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+}
+
+.card p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.btn-comprar {
+    background-color: var(--color-gamer);
+    color: #000000;
+    border: none;
+    padding: 12px 24px;
+    font-family: var(--fuente-titulos);
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Pantallas mas grandes */
+@media (min-width: 768px) {
+    
+    /* El menú pasa a modo horizontal */
+    .header-principal {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 20px 5%;
+    }
+    
+    .menu-navegacion {
+        flex-direction: row;
+        gap: 35px;
+    }
+
+    /* Tarjetas en horizontal */
+    .contenedor-cards {
+        flex-direction: row;
+        justify-content: center;
+        align-items: stretch;
+    }
+    
+    .card {
+        flex: 1;
+        max-width: 350px;
+    }
+
+    .btn-comprar {
+        width: auto;
+        padding: 12px 30px;
+    }
 }
