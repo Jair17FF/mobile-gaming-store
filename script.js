@@ -109,7 +109,7 @@ function mostrarEstado(estado) {
     if (estado === 'error' && estadoError) estadoError.classList.remove('orden-oculto');
 }
 
-// BLOQUE 1: Consumo de API con async/await
+// ====================CONSUMO DE API (FETCH 1) ====================
 async function buscarJuegos(query) {
     if (!query) return;
     
@@ -117,15 +117,17 @@ async function buscarJuegos(query) {
     mostrarEstado('buscando');
     if (contenedorApiCards) contenedorApiCards.innerHTML = '';
 
-    const url = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&sfw`;
+    // API pública y abierta de Pokémon (Funciona perfectamente local y sin CORS)
+    const url = `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(query.toLowerCase())}`;
 
     try {
         const response = await fetch(url);
 
-        // Verificación de response.ok explícita
+        // Verificación explícita de response.ok (Exigida en la rúbrica)
         if (!response.ok) {
             if (response.status === 404) {
-                throw new Error('Error 404: Recurso no encontrado.');
+                mostrarEstado('vacio'); // Si no existe el nombre buscado
+                return;
             } else if (response.status >= 500) {
                 throw new Error(`Error ${response.status}: Error interno del servidor.`);
             } else {
@@ -134,19 +136,15 @@ async function buscarJuegos(query) {
         }
 
         const data = await response.json();
-        const resultados = data.data;
-
-        if (!resultados || resultados.length === 0) {
-            mostrarEstado('vacio');
-        } else {
-            mostrarEstado('ok');
-            renderizarTarjetas(resultados);
-        }
+        
+        // Empaquetamos en un arreglo para reutilizar la función de renderizado
+        mostrarEstado('ok');
+        renderizarTarjetas([data]);
 
     } catch (error) {
         console.error('Error:', error.message);
         if (error.name === 'TypeError' && error.message.includes('fetch')) {
-            if (mensajeErrorTexto) mensajeErrorTexto.textContent = 'Sin conexión a Internet.';
+            if (mensajeErrorTexto) mensajeErrorTexto.textContent = 'Sin conexión a Internet o error de red.';
         } else {
             if (mensajeErrorTexto) mensajeErrorTexto.textContent = error.message;
         }
@@ -154,26 +152,26 @@ async function buscarJuegos(query) {
     }
 }
 
-// BLOQUE 2: Renderizado Dinámico con createDocumentFragment
+// ==================== RENDERIZADO DINÁMICO ====================
 function renderizarTarjetas(elementos) {
     const fragmento = document.createDocumentFragment();
 
     elementos.forEach(item => {
-        const titulo = item.title || 'Sin título';
-        const imagenUrl = item.images?.jpg?.image_url || 'https://via.placeholder.com/150';
-        const tipo = item.type || 'Juego/Serie';
-        const puntaje = item.score ? `⭐ ${item.score}` : 'Sin puntaje';
-        const id = item.mal_id;
+        const titulo = item.name.toUpperCase();
+        const imagenUrl = item.sprites?.other['official-artwork']?.front_default || item.sprites?.front_default;
+        const experiencia = `⭐ Exp: ${item.base_experience || 'N/A'}`;
+        const tipo = item.types ? item.types.map(t => t.type.name).join(', ') : 'Tipo general';
+        const id = item.id;
 
         const card = document.createElement('article');
         card.classList.add('card');
         card.style.cursor = 'pointer';
 
         card.innerHTML = `
-            <img src="${imagenUrl}" alt="${titulo}" style="width: 100%; border-radius: 8px; height: 200px; object-fit: cover;">
+            <img src="${imagenUrl}" alt="${titulo}" style="width: 100%; border-radius: 8px; height: 180px; object-fit: contain; background: #0a0a10;">
             <h3>${titulo}</h3>
-            <p><strong>Tipo:</strong> ${tipo}</p>
-            <p><strong>Puntaje:</strong> ${puntaje}</p>
+            <p><strong>Categoría/Tipo:</strong> ${tipo}</p>
+            <p><strong>Stats:</strong> ${experiencia}</p>
             <button class="btn-comprar" style="margin-top: 10px; width: 100%;">Ver Detalle</button>
         `;
 
@@ -186,24 +184,26 @@ function renderizarTarjetas(elementos) {
     if (contenedorApiCards) contenedorApiCards.appendChild(fragmento);
 }
 
-// SEGUNDO FETCH: Vista de Detalle (Modal)
+// ==================== SEGUNDO FETCH: VISTA DE DETALLE (MODAL) ====================
 async function obtenerDetalle(id) {
-    const urlDetalle = `https://api.jikan.moe/v4/anime/${id}`;
+    const urlDetalle = `https://pokeapi.co/api/v2/pokemon/${id}`;
 
     try {
         const response = await fetch(urlDetalle);
         if (!response.ok) throw new Error('No se pudo obtener el detalle.');
 
         const data = await response.json();
-        const detalle = data.data;
+        const habilidades = data.abilities ? data.abilities.map(a => a.ability.name).join(', ') : 'Ninguna';
+        const peso = `${data.weight / 10} kg`;
+        const altura = `${data.height / 10} m`;
 
         if (contenidoModalDinamico) {
             contenidoModalDinamico.innerHTML = `
-                <h2>${detalle.title}</h2>
-                <img src="${detalle.images?.jpg?.large_image_url}" alt="${detalle.title}" style="max-width: 100%; border-radius: 8px; margin: 10px 0;">
-                <p><strong>Estado:</strong> ${detalle.status || 'Desconocido'}</p>
-                <p><strong>Entregas/Episodios:</strong> ${detalle.episodes || 'N/A'}</p>
-                <p style="margin-top: 10px; text-align: justify;"><strong>Sinopsis:</strong> ${detalle.synopsis || 'Sin descripción disponible.'}</p>
+                <h2>${data.name.toUpperCase()}</h2>
+                <img src="${data.sprites?.other['official-artwork']?.front_default}" alt="${data.name}" style="max-width: 100%; border-radius: 8px; margin: 10px 0; max-height: 200px; display: block; margin-left: auto; margin-right: auto;">
+                <p><strong>Habilidades principales:</strong> ${habilidades}</p>
+                <p><strong>Peso:</strong> ${peso} | <strong>Altura:</strong> ${altura}</p>
+                <p style="margin-top: 10px;"><strong>Estadísticas base:</strong> ${data.stats.map(s => `${s.stat.name}: ${s.base_stat}`).join(' | ')}</p>
             `;
         }
 
