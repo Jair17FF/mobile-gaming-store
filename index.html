@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,8 +14,6 @@
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
 
     <link rel="stylesheet" href="css/style.css">
-
-
 </head>
 <body>
 
@@ -30,61 +28,159 @@
             <a href="contacto.html">Contacto</a>
         </nav>
     </header>
+
     <main>
+        <section>
+            <header class="hero-gaming">
+                <h2>Bienvenido a Mobile Gaming Store</h2>
+                <p>Esta es una tienda especializada en dispositivos y accesorios para gaming móvil. Encontrarás variedad en smartphones, tablets y herramientas diseñadas para llevar tu experiencia competitiva al siguiente nivel.</p>
+            </header>
 
+            <div class="galeria-productos">
+                <div class="producto-item">
+                    <img src="img/redmagic-tablet.webp" alt="Tablet de alto rendimiento">
+                    <p>Tablet RedMagic</p>
+                </div>
+                <div class="producto-item">
+                    <img src="img/redmagic 11 pro.jpeg" alt="Teléfono para tareas pesadas">
+                    <p>Smartphone para gaming</p>
+                </div>
+                <div class="producto-item">
+                    <img src="img/cooler.jpeg" alt="Cooler para smartphone">
+                    <p>Cooler Magnético</p>
+                </div>
+            </div>
 
-    <section>
-        <h2>Bienvenido a Mobile Gaming Store</h2>
-        <p>Esta es una tienda especializada en dispositivos y accesorios para gaming móvil.
-            Encontrarás variedad en smartphones, tablets, herramientas para llevar la experiencia gaming a otro nivel.
-        </p>
-            <img src="img/redmagic-tablet.webp" alt="Tablet de alto rendimiento">
-        <h3>Nuestros productos destacados</h3>
-        <ul>
-            <li>Smartphones gaming</li>
-            <li>Tablets gaming</li>
-            <li>Controles inalámbricos</li>
-            <li>Coolers para tablets y teléfonos</li>
-            <li>Audífonos de baja lantencia</li>
-        </ul>
+            <section class="destacados-section">
+                <h3>Nuestros Productos Destacados</h3>
+                <div class="destacados-grid">
+                    <div class="destacado-tag"><i class='bx bx-mobile-alt'></i> Smartphones Gaming</div>
+                    <div class="destacado-tag"><i class='bx bx-tablet'></i> Tablets Gaming</div>
+                    <div class="destacado-tag"><i class='bx bx-gamepad'></i> Controles Inalámbricos</div>
+                    <div class="destacado-tag"><i class='bx bx-wind'></i> Coolers para Tablets y Teléfonos</div>
+                    <div class="destacado-tag"><i class='bx bx-headphone'></i> Audífonos de Baja Latencia</div>
+                </div>
+            </section>
+
+            <h3>Nuestros productos destacados</h3>
+            <ul>
+                <li>Smartphones gaming</li>
+                <li>Tablets gaming</li>
+                <li>Controles inalámbricos</li>
+                <li>Coolers para tablets y teléfonos</li>
+                <li>Audífonos de baja latencia</li>
+            </ul>
+        </section>
+
+        <!-- ==================== BÚSQUEDA & REGISTRO (ACTIVIDAD 3 + ACTIVIDAD 4) ==================== -->
+        <section class="busqueda-section">
+            <h2>Buscador de Jugadores & Registro</h2>
+            
+            <!-- Formulario Completo de la Actividad 3 -->
+            <form id="gaming-form">
+                <!-- 1. Campo de Búsqueda -->
+                <div class="form-group">
+                    <label for="search-input">Buscar Juego o Usuario Gamer (Mín. 3 letras):</label>
+                    <input type="text" id="search-input" placeholder="Ej. Fortnite, Minecraft, GamerPro" required>
+                    <span class="error-message" id="error-search"></span>
+                </div>
+
+                <!-- 2. Email -->
+                <div class="form-group">
+                    <label for="email-input">Correo Electrónico:</label>
+                    <input type="email" id="email-input" placeholder="usuario@dominio.com">
+                    <span class="error-message" id="error-email"></span>
+                </div>
+
+                <!-- 3. Teléfono o Cédula -->
+                <div class="form-group">
+                    <label for="phone-input">Teléfono o Cédula (Solo dígitos):</label>
+                    <input type="text" id="phone-input" placeholder="Ej. 0999999999">
+                    <span class="error-message" id="error-phone"></span>
+                </div>
+
+                <!-- 4. Campo Adicional (ID Gamer) -->
+                <div class="form-group">
+                    <label for="id-gamer-input">ID Único de Jugador (Mín. 5 letras/números):</label>
+                    <input type="text" id="id-gamer-input" placeholder="Ej. ID99X7">
+                    <span class="error-message" id="error-id-gamer"></span>
+                </div>
+
+                <!-- Botón de enviar -->
+                <button type="submit" id="submit-btn">Buscar y Registrar</button>
+            </form>
+
+            <!-- Contenedor dinámico de los 4 Estados de UX (Requeridos en Actividad 4) -->
+            <div id="contenedor-estados">
+                <!-- 1. Estado Inicial -->
+                <div id="estado-inicio" class="estado-bloque">
+                    <p><i class='bx bx-info-circle'></i> Ingresa tus datos arriba y presiona buscar para consultar la API.</p>
+                </div>
+                
+                <!-- 2. Estado Cargando -->
+                <div id="estado-buscando" class="estado-bloque orden-oculto">
+                    <p><i class='bx bx-loader-alt bx-spin'></i> Buscando información en el servidor de la tienda...</p>
+                </div>
+
+                <!-- 3. Estado Sin Resultados -->
+                <div id="estado-vacio" class="estado-bloque orden-oculto">
+                    <p><i class='bx bx-search-alt'></i> No se encontraron resultados para tu búsqueda.</p>
+                </div>
+
+                <!-- 4. Estado de Error (con botón Reintentar) -->
+                <div id="estado-error" class="estado-bloque orden-oculto">
+                    <p><i class='bx bx-error-circle'></i> <span id="mensaje-error-texto">Ocurrió un error al conectar con la API.</span></p>
+                    <button id="btn-reintentar" type="button">Reintentar</button>
+                </div>
+            </div>
+
+            <!-- Contenedor donde JS inyectará las tarjetas de la API -->
+            <div id="contenedor-api-cards" class="galeria-productos"></div>
+        </section>
+        <!-- ================================================================================ -->
+
+        <section class="catalogo-section">
+            <h2 class="titulo-seccion">Productos Destacados</h2>
         
-    </section>
+            <div class="contenedor-cards">
+                <article class="card">
+                    <i class='bx bx-game card-icono'></i>
+                    <h3>Minecraft Premium</h3>
+                    <p>Monedas, skins y pases de batalla listos para tu cuenta.</p>
+                    <button class="btn-comprar">Ver Oferta</button>
+                </article>
 
-    <section class="catalogo-section">
-        <h2 class="titulo-seccion">Productos Destacados</h2>
-    
-        <div class="contenedor-cards">
-            <article class="card">
-                <i class='bx bx-game card-icono'></i>
-                <h3>Minecraft Premium</h3>
-                <p>Monedas, skins y pases de batalla listos para tu cuenta.</p>
-                <button class="btn-comprar">Ver Oferta</button>
-            </article>
+                <article class="card">
+                    <i class='bx bx-ghost card-icono'></i>
+                    <h3>Fortnite Packs</h3>
+                    <p>Consigue Pavos y skins exclusivas al mejor precio del mercado.</p>
+                    <button class="btn-comprar">Ver Oferta</button>
+                </article>
 
-            <article class="card">
-                <i class='bx bx-ghost card-icono'></i>
-                <h3>Fortnite Packs</h3>
-                <p>Consigue Pavos y skins exclusivas al mejor precio del mercado.</p>
-                <button class="btn-comprar">Ver Oferta</button>
-            </article>
+                <article class="card">
+                    <i class='bx bx-joystick card-icono'></i>
+                    <h3>Controles Mobile</h3>
+                    <p>Grip y gatillos optimizados para juego competitivo.</p>
+                    <button class="btn-comprar">Ver Oferta</button>
+                </article>
+            </div>
+        </section>
+    </main>
 
-            <article class="card">
-                <i class='bx bx-joystick card-icono'></i>
-                <h3>Controles Mobile</h3>
-                <p>Grip y gatillos optimizados para juego competitivo.</p>
-                <button class="btn-comprar">Ver Oferta</button>
-            </article>
+    <!-- Ventana Modal para Vista de Detalle (Segundo Fetch) -->
+    <div id="modal-detalle" class="modal orden-oculto">
+        <div class="modal-contenido">
+            <button id="btn-cerrar-modal" class="btn-cerrar">&times;</button>
+            <div id="contenido-modal-dinamico"></div>
         </div>
-    </section>
+    </div>
 
+    <footer>
+        <p>© 2026 Mobile Gaming Store. Todos los derechos reservados.</p>
+        <p>Correo: contacto@mobilegamingstore.com</p>
+    </footer>
 
-</main>
-<footer>
-    <p>© 2026 Mobile Gaming Store. Todos los derechos reservados.</p>
-    <p>Correo: contacto@mobilegamingstore.com</p>
-</footer>
-
-
-
+    <!-- Vinculación del JavaScript -->
+    <script src="script.js"></script>
 </body>
 </html>
